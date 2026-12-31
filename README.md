@@ -1,6 +1,6 @@
 # 小米 6（sagit）Linux 6.1 内核
 
-Linux 6.1.177 kernel for the Xiaomi Mi 6 (sagit, MSM8998), based on the Android common kernel `android14-6.1`.
+Linux 6.1.196 kernel for the Xiaomi Mi 6 (sagit, MSM8998), based on the Android common kernel `android14-6.1-lts`.
 
 你好呀，欢迎来到这里。
 
@@ -9,30 +9,30 @@ Linux 6.1.177 kernel for the Xiaomi Mi 6 (sagit, MSM8998), based on the Android 
 
 > [!WARNING]
 > 有些话要先说清楚：这是个人移植，只在一台小米 6 上测过。刷机有风险，要自己承担后果，请想好了再动手。
-> 只支持 **JDI 屏幕**和**汇顶（Goodix）指纹头**：没有 LGD 屏幕和 FPC 指纹头的驱动，LGD 屏幕会黑屏，请不要勉强。
+> 只支持 **JDI 屏幕**和**汇顶（Goodix）指纹头**：没有 FPC 指纹头的驱动；LGD 屏幕（TD4322）的驱动已经写好，但还没有在真机上试过，请不要勉强。
 
 ## 这里有什么
 
 | 文件 | 内容 |
 |---|---|
-| `sagit-6.1.177.patch` | 相对 Android 通用内核的全部改动，共 445 个文件 |
+| `sagit-6.1.196.patch` | 相对 Android 通用内核的全部改动，共 465 个文件 |
 | `sagit_release.config` | 正式内核用的编译配置 |
 | `SAGIT-BUILD.txt` | 编译方法和编译器版本 |
 | `LICENSE` | GPL-2.0 |
 
-**完整源码**（约 134 MB，解压约 1.3 GB）太大，放不进仓库，在本仓库的 **Releases** 页面下载：`kernel-6.1-sagit-0a53d02f-source.tar.xz`。
-它和“通用内核提交 `b83ca11f560a` + 上面的补丁”是同一份代码，选你顺手的那种就好。
+**完整源码**（约 134 MB，解压约 1.3 GB）太大，放不进仓库，在本仓库的 **Releases** 页面下载：`kernel-6.1-sagit-f71d8b00-source.tar.xz`。
+它和“通用内核提交 `f7576cf5aecb` + 上面的补丁”是同一份代码，选你顺手的那种就好。
 
 ## 主要改动
 
 一点一点，把它们重新点亮：
 
-- **显示和 GPU**：JDI 面板；Adreno 540 的 KGSL 驱动
+- **显示和 GPU**：JDI 面板，LGD 面板（未经真机测试）；Adreno 540 的 KGSL 驱动
 - **声音**：WCD9335 编解码器、功放、通话和蓝牙通话的声音通路
-- **相机**：两个后置摄像头、前摄、对焦马达、闪光灯
+- **相机**：两个后置摄像头、前摄、对焦马达、光学防抖、闪光灯
 - **充电和供电**：充电、电量计、USB PD、CPU 调频和电压
 - **输入**：触摸屏、按键、振动马达、指纹
-- **其他**：NFC、红外、传感器、基带数据通路（IPA）、UFS 速度、温控、休眠
+- **其他**：NFC、红外、传感器、基带数据通路（IPA）、UFS 速度、温控、深度休眠、熄屏时由 Wi-Fi 固件找网
 
 ## 编译
 
@@ -47,14 +47,14 @@ cat out/arch/arm64/boot/Image.gz out/arch/arm64/boot/dts/qcom/msm8998-xiaomi-sag
 
 `kernel-with-dtb` 就是 `boot.img` 里的 kernel（header 版本 0，页大小 4096）。编译器版本见 `SAGIT-BUILD.txt`。
 
-用补丁：取得 [Android 通用内核](https://android.googlesource.com/kernel/common) 的提交 `b83ca11f560a`，执行 `git apply sagit-6.1.177.patch`，再把 `sagit_release.config` 放进源码目录，后面相同。
+用补丁：取得 [Android 通用内核](https://android.googlesource.com/kernel/common) 的提交 `f7576cf5aecb`，执行 `git apply sagit-6.1.196.patch`，再把 `sagit_release.config` 放进源码目录，后面相同。
 
 ## 已知问题
 
 还有些没能做好的地方，不想瞒着你：
 
-- 待机约每小时耗电 2%，芯片还不能进入最深的睡眠。
-- 主摄的光学防抖没有启用：驱动会让相机卡住。
+- 芯片已经能进入最深的睡眠，但整夜的待机耗电还没有测过。
+- 相机的 I2C 控制器偶尔有一条命令超时，会自动重试，多等 0.1 秒。
 
 ## 许可和致谢
 

@@ -1,9 +1,9 @@
-小米 6（sagit）6.1 内核源码，对应 2026-12-27 的 ROM（提交 0a53d02f）。橙狐用的是早一版的内核：先打上 orangefox-kernel.patch
-Linux 6.1 kernel source for the Xiaomi Mi 6 (sagit) release of 2026-12-27, commit 0a53d02f
-The kernel of the OrangeFox package is an older state of it: apply orangefox-kernel.patch
+小米 6（sagit）6.1 内核源码，对应 2026-12-31 的 ROM（提交 f71d8b00）。橙狐用的是早一版的内核，源码在 2026-12-27 的发布里
+Linux 6.1 kernel source for the Xiaomi Mi 6 (sagit) release of 2026-12-31, commit f71d8b00
+The kernel of the OrangeFox package is older, see the source of the release of 2026-12-27
 
 License   GPL-2.0, see COPYING
-Base      Android common kernel android14-6.1 (6.1.177), commit b83ca11f5, plus 242 commits for this phone
+Base      Android common kernel android14-6.1-lts (6.1.196), commit f7576cf5aecb, plus the changes for this phone
 Compiler  Android clang 22.0.2 (r596125)
 Config    sagit_release.config = configuration of the released kernel; all kernel modules of the release are built from this tree
 
